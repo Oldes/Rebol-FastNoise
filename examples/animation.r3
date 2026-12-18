@@ -17,7 +17,8 @@ Rebol [
 ]
 
 fn: import 'fastnoise
-ui: do %..\Rebol-Pugl\widgets.reb
+    import 'pugl
+ui: do %../../Rebol-Pugl/widgets.reb
 
 
 res:  256                                           ;; the noise is computed at res x res

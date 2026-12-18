@@ -23,6 +23,22 @@ fn/grid/step node out [256 256] [0.02 0.02]   ;== out, row-major, X fastest
 fn/grid/minmax node out [256 256]             ;== range of the values as a pair
 ```
 
+## Examples
+
+* [`examples/demo.r3`](examples/demo.r3) - renders eight node graphs (Perlin, fBm clouds and
+  terrain, ridged, cellular, veins, domain-warped marble and a tileable tile) into
+  coloured PNG images and a mosaic of them, which is then shown in a
+  [Rebol/Pugl](https://github.com/Oldes/Rebol-Pugl) window.
+* [`examples/animation.r3`](examples/animation.r3) - flowing noise in a Rebol/Pugl window:
+  each frame is a slice of 3D noise moving along Z, coloured through a gradient. The
+  noise kind, gradient, speed, detail and octaves are set with widgets; Space pauses,
+  Escape closes. A frame allocates nothing and has no loop in Rebol - `grid`,
+  `interpolate` and `remap` write into series made once.
+
+Both colour the noise with `interpolate` and `remap`, so they need Rebol 3.22.14 or
+newer, and the Rebol/Pugl extension with its `widgets.reb` (the path to it is set
+near the top of each script).
+
 ## Extension commands:
 
 

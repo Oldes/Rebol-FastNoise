@@ -26,7 +26,7 @@ out:   make vector! [float32! 65536]
 ;; 0.0 to 1.0; used as the palette of `remap`.
 gradient: function [stops [block!]][
 	pos: copy []  rgb: copy []
-	foreach [p c] stops [append pos p  append rgb reduce [c/1 c/2 c/3]]
+	foreach [p c] stops [append pos p  repend rgb [c/1 c/2 c/3]]
 	img: make image! 256x1
 	img/rgb: interpolate/stride
 		make vector! reduce ['float32! pos]
@@ -122,7 +122,10 @@ foreach [name img] images [
 save %demo-mosaic.png mosaic
 print ["^/Saved" total "images and %demo-mosaic.png"]
 
-import 'pugl
-ui: do %c:\Dev\Builder\tree\rebol\Rebol-Pugl\widgets.reb
-ui/view %demo-mosaic.png
-
+try/with [
+	import 'pugl
+	ui: do %../../Rebol-Pugl/widgets.reb
+	ui/view %demo-mosaic.png
+][
+	print system/state/last-error
+]

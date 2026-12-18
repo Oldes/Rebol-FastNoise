@@ -7,6 +7,14 @@
 !/assets
 !/README.md
 !/LICENSE
-!*.r3
+!/*.r3
+!/*.reb
+
+# examples: only the scripts, not what they produce
+!/examples
+/examples/*
+!/examples/*.r3
+!/examples/*.reb
+
 */gen-*
 .DS_Store
