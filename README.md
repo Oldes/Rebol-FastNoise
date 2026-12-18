@@ -29,11 +29,15 @@ fn/grid/minmax node out [256 256]             ;== range of the values as a pair
   terrain, ridged, cellular, veins, domain-warped marble and a tileable tile) into
   coloured PNG images and a mosaic of them, which is then shown in a
   [Rebol/Pugl](https://github.com/Oldes/Rebol-Pugl) window.
+  <img width="1024" height="512" alt="demo-mosaic" src="https://github.com/user-attachments/assets/105f9392-de96-48a5-8ba0-80e7ca3da406" />
+
 * [`examples/animation.r3`](examples/animation.r3) - flowing noise in a Rebol/Pugl window:
   each frame is a slice of 3D noise moving along Z, coloured through a gradient. The
   noise kind, gradient, speed, detail and octaves are set with widgets; Space pauses,
   Escape closes. A frame allocates nothing and has no loop in Rebol - `grid`,
   `interpolate` and `remap` write into series made once.
+  <img width="1723" height="1305" alt="Screenshot 2026-12-18 221025" src="https://github.com/user-attachments/assets/96650350-d0e0-4735-8981-6079580d9a09" />
+
 
 Both colour the noise with `interpolate` and `remap`, so they need Rebol 3.22.14 or
 newer, and the Rebol/Pugl extension with its `widgets.reb` (the path to it is set
