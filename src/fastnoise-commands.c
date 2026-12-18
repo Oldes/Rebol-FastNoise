@@ -42,14 +42,18 @@ static const REBYTE* ERR_NO_MEMORY      = (const REBYTE*)"Out of memory!";
 
 //== helpers ==================================================================
 
+// The handle's FNNode. It is only a pointer, so the core keeps it inline in
+// the hob's data slot (HANDLE_CONTEXT_INLINE) - never read hob->data itself.
+#define HOB_NODE(hob)  ((FNNode*)HOB_DATA(hob))
+
 // Node reference of a FNNode handle argument, or NULL when the argument is
 // not one (or was already released).
 static void* Arg_Node(RXIFRM *frm, int n) {
 	REBHOB *hob;
 	if (!FRM_IS_HANDLE(n, Handle_FNNode)) return NULL;
 	hob = RXA_HANDLE_CONTEXT(frm, n);
-	if (!hob || !IS_USED_HOB(hob) || !hob->data) return NULL;
-	return ((FNNode*)hob->data)->node;
+	if (!hob || !IS_USED_HOB(hob)) return NULL;
+	return HOB_NODE(hob)->node;
 }
 
 // Wraps a node reference into a new handle in the result slot.
@@ -60,7 +64,7 @@ static int Return_Node(RXIFRM *frm, void *node) {
 		fnDeleteNodeRef(node);
 		RETURN_ERROR(ERR_NO_HANDLE);
 	}
-	((FNNode*)hob->data)->node = node;
+	HOB_NODE(hob)->node = node;
 	RETURN_HANDLE(hob);
 }
 
@@ -128,8 +132,7 @@ int FNNode_free(void *hndl) {
 
 	if (!hndl) return 0;
 	hob  = (REBHOB*)hndl;
-	data = (FNNode*)hob->data;
-	if (!data) return 0;
+	data = HOB_NODE(hob);
 
 	debug_print("releasing FNNode handle: %p node: %p\n", (void*)data, data->node);
 	if (data->node) fnDeleteNodeRef(data->node);
@@ -142,7 +145,7 @@ int FNNode_mold(REBHOB *hob, REBSER *str) {
 	int len;
 	FNNode *data;
 
-	if (!str || !hob || !(data = (FNNode*)hob->data) || !data->node) return 0;
+	if (!str || !hob || !(data = HOB_NODE(hob))->node) return 0;
 
 	SERIES_TAIL(str) = 0;
 	APPEND_STRING(str, "%s", fnGetMetadataName(fnGetMetadataID(data->node)));
