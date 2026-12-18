@@ -196,28 +196,28 @@ eggs: [
 	"Cmake FastNoise2 shared - arm64"[ name: %cmake-fastnoise-shared-arm64 :link-shared :target-arm64 :cmake-build ]
 
 	"Rebol FastNoise static extension: x86" [
-		name: %fastnoise-x86
+		name: %fastnoise-x86.rebx
 		:link-static :target-x86 :r3-extension
 	]
 	"Rebol FastNoise static extension: x64" [
-		name: %fastnoise-x64
+		name: %fastnoise-x64.rebx
 		:link-static :target-x64 :r3-extension
 	]
 	"Rebol FastNoise static extension: arm64" [
-		name: %fastnoise-arm64
+		name: %fastnoise-arm64.rebx
 		:link-static :target-arm64 :r3-extension
 	]
 
 	"Rebol FastNoise shared extension: x86" [
-		name: %fastnoise-shared-x86
+		name: %fastnoise-shared-x86.rebx
 		:link-shared :target-x86 :r3-extension
 	]
 	"Rebol FastNoise shared extension: x64" [
-		name: %fastnoise-shared-x64
+		name: %fastnoise-shared-x64.rebx
 		:link-shared :target-x64 :r3-extension
 	]
 	"Rebol FastNoise shared extension: arm64" [
-		name: %fastnoise-shared-arm64
+		name: %fastnoise-shared-arm64.rebx
 		:link-shared :target-arm64 :r3-extension
 	]
 ]

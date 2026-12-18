@@ -7,9 +7,21 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "**.md"
+      - LICENSE*
+      - .gitignore
+      - .gitattributes
+      - .editorconfig
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - "**.md"
+      - LICENSE*
+      - .gitignore
+      - .gitattributes
+      - .editorconfig
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -33,33 +45,54 @@ jobs:
         REBOL_MODULES_DIR=$GITHUB_WORKSPACE/build
         EOF
 
-    - name: Cache FastNoise install
-      id: FastNoise
+    - name: Cache fastnoise install
+      id: fastnoise
       uses: actions/cache@v5
       with:
         path: ${{ env.SISKIN_INSTALL }}
-        key: FastNoise-${{ runner.os }}-${{ github.job }}-${{ hashFiles('Rebol-FastNoise.nest') }}
+        key: fastnoise-${{ runner.os }}-${{ github.job }}-${{ hashFiles('Rebol-FastNoise.nest') }}
 
-    - name: "[BUILD] Static FastNoise library x64"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library x64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-x64
 
-    - name: "[BUILD] Static FastNoise library x86"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library x86"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-x86
 
-    - name: "[BUILD] Static FastNoise library arm64"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library arm64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-arm64
 
     - name: "[BUILD] Rebol/FastNoise extension x64"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-windows-x64.rebx --msvc fastnoise-x64
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-windows-x64.rebx --msvc fastnoise-x64.rebx
 
     - name: "[BUILD] Rebol/FastNoise extension x86"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-windows-x86.rebx --msvc fastnoise-x86
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-windows-x86.rebx --msvc fastnoise-x86.rebx
 
     - name: "[BUILD] Rebol/FastNoise extension arm64"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-windows-arm64.rebx --msvc fastnoise-arm64
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-windows-arm64.rebx --msvc fastnoise-arm64.rebx
+
+    - name: "[BUILD] Shared FastNoise2 library x64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-x64
+
+    - name: "[BUILD] Shared FastNoise2 library x86"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-x86
+
+    - name: "[BUILD] Shared FastNoise2 library arm64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-arm64
+
+    - name: "[BUILD] Rebol/FastNoise shared extension x64"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-windows-x64.rebx --msvc fastnoise-shared-x64.rebx
+
+    - name: "[BUILD] Rebol/FastNoise shared extension x86"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-windows-x86.rebx --msvc fastnoise-shared-x86.rebx
+
+    - name: "[BUILD] Rebol/FastNoise shared extension arm64"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-windows-arm64.rebx --msvc fastnoise-shared-arm64.rebx
 
     - name: "[TEST] ci-test.r3 (x64)"
       run: ./siskin --script ci-test.r3
@@ -68,6 +101,7 @@ jobs:
       with:
         name: Rebol-FastNoise CI-${{github.run_id}}-windows
         path: build/*.rebx*
+        overwrite: true
 
   linux:
     runs-on: ubuntu-latest
@@ -90,26 +124,40 @@ jobs:
     - name: "[INSTALL] 32bit gcc"
       run: sudo apt-get update && sudo apt-get install -y gcc-multilib g++-multilib
 
-    - name: Cache FastNoise install
-      id: FastNoise
+    - name: Cache fastnoise install
+      id: fastnoise
       uses: actions/cache@v5
       with:
         path: ${{ env.SISKIN_INSTALL }}
-        key: FastNoise-${{ runner.os }}-${{ github.job }}-${{ hashFiles('Rebol-FastNoise.nest') }}
+        key: fastnoise-${{ runner.os }}-${{ github.job }}-${{ hashFiles('Rebol-FastNoise.nest') }}
 
-    - name: "[BUILD] Static FastNoise library x64"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library x64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-x64
 
-    - name: "[BUILD] Static FastNoise library x86"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library x86"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-x86
 
     - name: "[BUILD] Rebol/FastNoise extension x64"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-linux-x64.rebx --gzip fastnoise-x64
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-linux-x64.rebx --gzip fastnoise-x64.rebx
 
     - name: "[BUILD] Rebol/FastNoise extension x86"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-linux-x86.rebx --gzip fastnoise-x86
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-linux-x86.rebx --gzip fastnoise-x86.rebx
+
+    - name: "[BUILD] Shared FastNoise2 library x64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-x64
+
+    - name: "[BUILD] Shared FastNoise2 library x86"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-x86
+
+    - name: "[BUILD] Rebol/FastNoise shared extension x64"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-linux-x64.rebx --gzip fastnoise-shared-x64.rebx
+
+    - name: "[BUILD] Rebol/FastNoise shared extension x86"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-linux-x86.rebx --gzip fastnoise-shared-x86.rebx
 
     - name: "[TEST] ci-test.r3 (x64)"
       run: ./siskin --script ci-test.r3
@@ -118,6 +166,7 @@ jobs:
       with:
         name: Rebol-FastNoise CI-${{github.run_id}}-linux
         path: build/*.rebx*
+        overwrite: true
 
   macos:
     if: github.event_name == 'workflow_dispatch' || github.run_attempt > 1
@@ -146,26 +195,40 @@ jobs:
         REBOL_MODULES_DIR=$GITHUB_WORKSPACE/build
         EOF
 
-    - name: Cache FastNoise install
-      id: FastNoise
+    - name: Cache fastnoise install
+      id: fastnoise
       uses: actions/cache@v5
       with:
         path: ${{ env.SISKIN_INSTALL }}
-        key: FastNoise-${{ runner.os }}-${{ github.job }}-${{ hashFiles('Rebol-FastNoise.nest') }}
+        key: fastnoise-${{ runner.os }}-${{ github.job }}-${{ hashFiles('Rebol-FastNoise.nest') }}
 
-    - name: "[BUILD] Static FastNoise library x64"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library x64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-x64
 
-    - name: "[BUILD] Static FastNoise library arm64"
-      if: steps.FastNoise.outputs.cache-hit != 'true'
+    - name: "[BUILD] Static FastNoise2 library arm64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
       run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-arm64
 
     - name: "[BUILD] Rebol/FastNoise extension x64"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-macos-x64.rebx --gzip fastnoise-x64
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-macos-x64.rebx --gzip fastnoise-x64.rebx
 
     - name: "[BUILD] Rebol/FastNoise extension arm64"
-      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-macos-arm64.rebx --gzip fastnoise-arm64
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-macos-arm64.rebx --gzip fastnoise-arm64.rebx
+
+    - name: "[BUILD] Shared FastNoise2 library x64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-x64
+
+    - name: "[BUILD] Shared FastNoise2 library arm64"
+      if: steps.fastnoise.outputs.cache-hit != 'true'
+      run: ./siskin Rebol-FastNoise.nest cmake-fastnoise-shared-arm64
+
+    - name: "[BUILD] Rebol/FastNoise shared extension x64"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-macos-x64.rebx --gzip fastnoise-shared-x64.rebx
+
+    - name: "[BUILD] Rebol/FastNoise shared extension arm64"
+      run: ./siskin Rebol-FastNoise.nest -o build/fastnoise-shared-macos-arm64.rebx --gzip fastnoise-shared-arm64.rebx
 
     - name: "[TEST] ci-test.r3 (x64)"
       run: ./siskin-x64 --script ci-test.r3
@@ -177,4 +240,5 @@ jobs:
       with:
         name: Rebol-FastNoise CI-${{github.run_id}}-macos
         path: build/*.rebx*
+        overwrite: true
 

@@ -14,9 +14,11 @@ jobs: [
 ]
 steps: [
 	install "32bit gcc" [gcc-multilib g++-multilib] only linux
-	cache  @FastNoise
-	lib    "Static FastNoise library @ARCH@" %cmake-fastnoise-@ARCH@
-	build  "Rebol/FastNoise extension @ARCH@" %fastnoise-@ARCH@ %fastnoise-@OS@-@ARCH@.rebx
+	cache  @fastnoise
+	lib    "Static FastNoise2 library @ARCH@" %cmake-fastnoise-@ARCH@
+	build  "Rebol/FastNoise extension @ARCH@" %fastnoise-@ARCH@.rebx %fastnoise-@OS@-@ARCH@.rebx
+	lib    "Shared FastNoise2 library @ARCH@" %cmake-fastnoise-shared-@ARCH@
+	build  "Rebol/FastNoise shared extension @ARCH@" %fastnoise-shared-@ARCH@.rebx %fastnoise-shared-@OS@-@ARCH@.rebx
 	test   %ci-test.r3 skip [windows-x86 windows-arm64 linux-x86]
 	upload %*.rebx*
 ]
