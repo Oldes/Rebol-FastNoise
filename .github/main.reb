@@ -20,5 +20,5 @@ steps: [
 	lib    "Shared FastNoise2 library @ARCH@" %cmake-fastnoise-shared-@ARCH@
 	build  "Rebol/FastNoise shared extension @ARCH@" %fastnoise-shared-@ARCH@.rebx %fastnoise-shared-@OS@-@ARCH@.rebx
 	test   %ci-test.r3 skip [windows-x86 windows-arm64 linux-x86]
-	upload %*.rebx*
+	upload %*.rebx@GZ@
 ]

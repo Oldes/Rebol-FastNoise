@@ -100,7 +100,7 @@ jobs:
     - uses: actions/upload-artifact@v6
       with:
         name: Rebol-FastNoise CI-${{github.run_id}}-windows
-        path: build/*.rebx*
+        path: build/*.rebx
         overwrite: true
 
   linux:
@@ -165,7 +165,7 @@ jobs:
     - uses: actions/upload-artifact@v6
       with:
         name: Rebol-FastNoise CI-${{github.run_id}}-linux
-        path: build/*.rebx*
+        path: build/*.rebx.gz
         overwrite: true
 
   macos:
@@ -239,6 +239,6 @@ jobs:
     - uses: actions/upload-artifact@v6
       with:
         name: Rebol-FastNoise CI-${{github.run_id}}-macos
-        path: build/*.rebx*
+        path: build/*.rebx.gz
         overwrite: true
 
